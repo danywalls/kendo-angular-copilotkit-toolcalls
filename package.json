@@ -1,0 +1,18 @@
+{
+  "name": "kendo-angular-copilotkit-toolcalls",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:server:mock": "npm --prefix server run dev:mock",
+    "dev:client": "npm --prefix client run start",
+    "dev": "concurrently -n server,client -c cyan,magenta \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:mock": "concurrently -n server,client -c cyan,magenta \"npm run dev:server:mock\" \"npm run dev:client\"",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "test": "npm --prefix server run test && npm --prefix client run test -- --watch=false"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

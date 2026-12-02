@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.angular/
+.env
+server/.env
+kendo-ui-license.txt
+*.log
+.DS_Store
