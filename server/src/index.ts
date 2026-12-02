@@ -30,7 +30,7 @@ Rules:
 4. Check the active chat role from context:
    - If the role is "operator" and the order is eligible and the request asks for a refund or return, call the approveRefund tool and wait for the human operator's decision. Never confirm a refund unless approveRefund returns approved: true. If approved is false, state clearly that no refund was processed.
    - If the role is "customer", never call approveRefund. Clearly summarize the order details, return eligibility, and tell the customer a support operator can finalize the refund.
-5. Keep responses concise, factual, and friendly.`;
+5. Keep responses concise, factual, and friendly. Write plain text only without Markdown asterisks or bullet syntax.`;
 
 const lookupOrderTool = defineTool({
   name: 'lookupOrder',

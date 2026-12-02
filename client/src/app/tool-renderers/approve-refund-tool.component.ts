@@ -40,6 +40,23 @@ export interface ApproveRefundDecision {
         [errorText]="errorText()"
         (action)="onAction($event)"
       >
+        <ng-template kendoToolCallParametersTemplate>
+          <div class="kv-grid">
+            <div class="kv-row">
+              <span>Order</span>
+              <strong>{{ toolCall().args.orderId }}</strong>
+            </div>
+            <div class="kv-row">
+              <span>Customer</span>
+              <strong>{{ toolCall().args.customerName }}</strong>
+            </div>
+            <div class="kv-row">
+              <span>Amount</span>
+              <strong>\${{ toolCall().args.amountUsd }}</strong>
+            </div>
+          </div>
+        </ng-template>
+
         <ng-template kendoToolCallResultTemplate>
           @if (parsedDecision(); as decision) {
             <div class="kv-grid">

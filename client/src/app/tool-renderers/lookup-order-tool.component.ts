@@ -86,8 +86,14 @@ export interface LookupOrderResult {
       .kv-row {
         display: flex;
         justify-content: space-between;
-        gap: 12px;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        min-width: 0;
         font-size: 0.85rem;
+      }
+      .kv-row strong {
+        text-align: right;
+        overflow-wrap: anywhere;
       }
       .tool-error-msg {
         margin: 0;
