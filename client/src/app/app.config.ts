@@ -7,6 +7,7 @@ export const appConfig: ApplicationConfig = {
     provideCopilotKit({
       runtimeUrl: '/api/copilotkit',
       defaultToolRendering: true,
+      enableInspector: false,
     }),
   ],
 };
