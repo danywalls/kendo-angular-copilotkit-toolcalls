@@ -2,7 +2,26 @@
   <header class="desk-header">
     <div>
       <h1>Return &amp; Refund Desk</h1>
-      <p>Stage 1: Default CopilotKit Chat with Genkit Return Agent</p>
+      <p>Stage 2: CopilotKit Chat Extended with Kendo UI ToolCall</p>
+    </div>
+
+    <div class="role-toggle" role="group" aria-label="Chat persona">
+      <button
+        type="button"
+        class="role-btn"
+        [class.active]="roleService.role() === 'customer'"
+        (click)="setRole('customer')"
+      >
+        Customer
+      </button>
+      <button
+        type="button"
+        class="role-btn"
+        [class.active]="roleService.role() === 'operator'"
+        (click)="setRole('operator')"
+      >
+        Support Operator
+      </button>
     </div>
   </header>
 

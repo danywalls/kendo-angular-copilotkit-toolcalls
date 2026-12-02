@@ -6,7 +6,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideCopilotKit({
       runtimeUrl: '/api/copilotkit',
-      defaultToolRendering: true,
+      defaultToolRendering: false,
     }),
   ],
 };
