@@ -32,13 +32,31 @@ export interface ApproveRefundDecision {
         [secondaryLabel]="secondaryLabel()"
         [svgIcon]="dollarIcon"
         [state]="toolState()"
-        [expandable]="toolState() === 'completed'"
+        [expandable]="true"
+        [expanded]="toolState() === 'awaitingApproval' || toolState() === 'error'"
         [approvalText]="approvalText()"
         [parameters]="toolCall().args"
         [result]="parsedDecision()"
         [errorText]="errorText()"
         (action)="onAction($event)"
       >
+        <ng-template kendoToolCallParametersTemplate>
+          <div class="kv-grid">
+            <div class="kv-row">
+              <span>Order</span>
+              <strong>{{ toolCall().args.orderId }}</strong>
+            </div>
+            <div class="kv-row">
+              <span>Customer</span>
+              <strong>{{ toolCall().args.customerName }}</strong>
+            </div>
+            <div class="kv-row">
+              <span>Amount</span>
+              <strong>\${{ toolCall().args.amountUsd }}</strong>
+            </div>
+          </div>
+        </ng-template>
+
         <ng-template kendoToolCallResultTemplate>
           @if (parsedDecision(); as decision) {
             <div class="kv-grid">

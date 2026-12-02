@@ -28,6 +28,7 @@ export interface ReturnEligibilityResult {
         [svgIcon]="checkCircleIcon"
         [state]="toolState()"
         [expandable]="roleService.isOperator()"
+        [expanded]="toolState() === 'error'"
         [parameters]="toolCall().args"
         [result]="parsedResult()"
         [errorText]="errorText()"
@@ -73,8 +74,14 @@ export interface ReturnEligibilityResult {
       .kv-row {
         display: flex;
         justify-content: space-between;
-        gap: 12px;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        min-width: 0;
         font-size: 0.85rem;
+      }
+      .kv-row strong {
+        text-align: right;
+        overflow-wrap: anywhere;
       }
       .policy-reason,
       .tool-error-msg {
