@@ -51,7 +51,7 @@ const checkReturnEligibilityTool = defineTool({
 });
 
 const useMockAgent = process.env['USE_MOCK_AGENT'] === 'true';
-const model = process.env['GEMINI_MODEL'] || 'google/gemini-2.5-flash';
+const model = process.env['GEMINI_MODEL'] || 'google/gemini-3.5-flash-lite';
 
 const returnDeskAgent = useMockAgent
   ? createMockReturnDeskAgent()
