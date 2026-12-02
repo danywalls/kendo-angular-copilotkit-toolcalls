@@ -33,6 +33,7 @@ export interface LookupOrderResult {
         [svgIcon]="searchIcon"
         [state]="toolState()"
         [expandable]="roleService.isOperator()"
+        [expanded]="toolState() === 'error'"
         [parameters]="toolCall().args"
         [result]="parsedResult()"
         [errorText]="errorText()"

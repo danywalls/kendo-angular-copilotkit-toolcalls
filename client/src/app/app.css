@@ -65,3 +65,28 @@
   border-radius: 12px;
   overflow: hidden;
 }
+
+.empty-state {
+  max-width: 520px;
+  margin: 32px auto;
+  text-align: center;
+  color: #4b5563;
+  padding: 0 16px;
+}
+
+.empty-state h2 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  color: #111827;
+}
+
+.empty-state p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.assistant-text {
+  margin: 6px 0 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}

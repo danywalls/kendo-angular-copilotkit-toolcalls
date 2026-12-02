@@ -28,6 +28,7 @@ export interface ReturnEligibilityResult {
         [svgIcon]="checkCircleIcon"
         [state]="toolState()"
         [expandable]="roleService.isOperator()"
+        [expanded]="toolState() === 'error'"
         [parameters]="toolCall().args"
         [result]="parsedResult()"
         [errorText]="errorText()"

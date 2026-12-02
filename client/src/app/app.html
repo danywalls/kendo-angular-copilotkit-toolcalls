@@ -2,7 +2,7 @@
   <header class="desk-header">
     <div>
       <h1>Return &amp; Refund Desk</h1>
-      <p>Stage 2: CopilotKit Chat Extended with Kendo UI ToolCall</p>
+      <p>Kendo Conversational UI + LLM Kit ToolCall powered by CopilotKit &amp; Genkit</p>
     </div>
 
     <div class="role-toggle" role="group" aria-label="Chat persona">
@@ -26,6 +26,40 @@
   </header>
 
   <section class="desk-chat">
-    <copilot-chat />
+    <kendo-chat
+      height="100%"
+      width="100%"
+      [messages]="kendoMessages()"
+      [authorId]="currentUser().id"
+      [suggestions]="suggestions()"
+      [loading]="agentStore().isRunning()"
+      [placeholder]="roleService.isOperator() ? 'Ask the desk agent to inspect or refund an order...' : 'Ask about your order return status...'"
+      (sendMessage)="onSendMessage($event)"
+      (suggestionExecute)="onSuggestionExecute($event)"
+    >
+      <ng-template kendoChatNoDataTemplate>
+        <div class="empty-state">
+          <h2>Ready to inspect returns</h2>
+          <p>
+            Switch between <strong>Customer</strong> and <strong>Support Operator</strong> above, then pick a sample prompt below to try orders
+            <code>ORD-1042</code>, <code>ORD-1089</code>, or <code>ORD-9999</code>.
+          </p>
+        </div>
+      </ng-template>
+
+      <ng-template kendoChatReceiverMessageContentTemplate let-message>
+        @if (message.dataItem?.toolCalls?.length) {
+          <copilot-render-tool-calls
+            [message]="message.dataItem"
+            [messages]="agentStore().messages()"
+            [isLoading]="agentStore().isRunning()"
+            agentId="default"
+          />
+        }
+        @if (message.text) {
+          <p class="assistant-text">{{ message.text }}</p>
+        }
+      </ng-template>
+    </kendo-chat>
   </section>
 </main>
